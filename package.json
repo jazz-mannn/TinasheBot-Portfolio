@@ -1,0 +1,13 @@
+{
+  "name": "tinashebot-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline demonstration of moderation, evidence checks and human review",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/demo.js"
+  }
+}
