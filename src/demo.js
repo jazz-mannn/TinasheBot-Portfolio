@@ -1,0 +1,12 @@
+'use strict';
+const { moderationDecision, validateCandidate, createReviewQueue } = require('./safety');
+const decision = moderationDecision({ verdict: 'SAFE', resource: true }, { unverifiedLink: true });
+const queue = createReviewQueue();
+const id = queue.submit(decision.reason);
+console.log('Synthetic moderation:', decision, queue.get(id));
+queue.decide(id, 'approve');
+console.log('After simulated human approval:', queue.get(id));
+const fictionalSource = 'Undergraduate students may apply. Application deadline: 2027-03-01.';
+const candidate = { eligibilityQuote: 'Undergraduate students may apply', dateQuote: 'Application deadline: 2027-03-01', deadline: '2027-03-01' };
+console.log('Fictional opportunity passes narrow checks:', validateCandidate(candidate, fictionalSource, '2027-02-01'));
+console.log('Fictional opportunity with invented date:', validateCandidate({ ...candidate, deadline: '2027-03-02' }, fictionalSource, '2027-02-01'));
