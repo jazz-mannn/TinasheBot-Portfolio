@@ -1,24 +1,39 @@
 # TinasheBot | Technical Portfolio
 
-A standalone, offline demonstration of safety and reliability design for an AI-assisted student community platform.
+**Status:** v3 release candidate; controlled live pilot and recovery testing completed at recorded checkpoints. Production acceptance remains in progress.  
+**Last reviewed:** 10 December 2026 (development evidence through 8 December 2026).
 
-**Project context:** TinasheBot is an ongoing engineering project maintained by Tinashe Rashayi and Jonathan for Engineering Tech Hub in Zimbabwe. Its private implementation combines a local language model for community assistance and moderation, a cloud research component for opportunity discovery, a persistent data store and a human review workflow. This portfolio is a newly written demonstration of selected design principles, not a release of the production bot or a claim of independently validated model performance.
+TinasheBot is an AI-assisted student community platform developed for Engineering Tech Hub in Zimbabwe. It combines local language-model inference, community resource retrieval, moderation, administrator handover and optional evidence-based public opportunity research. The project investigates how to operate these capabilities on affordable hardware while limiting privacy, reliability and model-output risks.
 
-## Research motivation
+This repository is the public technical portfolio, not the operational bot. It contains an independently written, offline demonstration and a sanitized development record. The operational implementation remains private.
 
-Student communities need relevant information, but language models can generate unsupported claims, misunderstand eligibility requirements and misclassify messages. Running local inference on limited hardware also introduces availability and latency constraints. TinasheBot explores how to combine local processing, evidence checks and human oversight to manage these risks.
+## Development progress
 
-## Demonstrated controls
+| Milestone | Recorded result | Evidence scope |
+| --- | --- | --- |
+| Initial community assistant | Message handling and announcement retrieval implemented | Private project history |
+| Routing and safety hardening | 25 tests passed on an earlier baseline; 31 on the audited routing baseline | Historical offline regressions |
+| Consolidated v3 release candidate | 75 tests passed, zero failed or skipped | 7 December offline release validation |
+| Local deployment | Ubuntu service, local open-weights model and authenticated messaging connection exercised | 8 December pilot records |
+| Research and integrated pilot | Controlled evidence-retrieval probe and five integrated pilot scenarios reported passing | 8 December operator record, not independent validation |
+| Restart and durable delivery | Recovery and persisted delivery queue exercised | 8 December operator record |
+| Production acceptance | In progress | Long-run reliability, real-model evaluation and wider deployment remain open |
 
-- Structured model output validation and conservative handling of invalid responses.
-- Review routing for uncertain decisions, unverified links and unsupported media.
-- Evidence and deadline checks for proposed undergraduate opportunities.
-- Human approval before a flagged demonstration item can be released.
-- Synthetic fixtures and automated tests; no access to real conversations or accounts.
+See the [development progress and evaluation record](PROGRESS.md) for what these results do and do not establish.
 
-The included demonstration deliberately uses a mock classifier and fictional source text. It runs without a network connection, tokens, model downloads or third-party packages. It does not connect to WhatsApp, deploy a language model, or perform real moderation. The demonstration uses a more conservative hold-for-review policy than the private bot's severe-content removal and outage handling.
+## Technical capabilities
 
-## Run locally
+- Local inference using Ollama and a Qwen open-weights model on a repurposed laptop.
+- Context-aware technical assistance, selective replies and scoped announcement retrieval.
+- Structured model outputs with application-controlled permissions, moderation and escalation.
+- SQLite-backed community knowledge, message deduplication and delivery state.
+- Separate public research workflow using a cloud language model and fetched source evidence.
+- Media preprocessing, bounded queues, service health checks and restart recovery.
+- Human review for uncertain decisions and unverified opportunities.
+
+The private implementation uses JavaScript/Node.js, SQLite, Chromium, Linux/systemd, Ollama, OpenClaw, Groq and media-processing utilities. These are implementation technologies, not dependencies of the public demonstration.
+
+## Try the public demonstration
 
 Requirements: Node.js 22 or newer.
 
@@ -27,8 +42,16 @@ npm test
 npm run demo
 ```
 
-See [architecture](ARCHITECTURE.md), [safety and evaluation](AI_SAFETY.md), and [privacy](PRIVACY.md). The [test suite](test/safety.test.js) shows the expected behavior. Tests concern the offline demonstration only.
+The demonstration uses fictional messages and source text, a mock classifier, structured validation, conservative hold-for-review rules and synthetic opportunity evidence. It needs no network, provider credentials, model downloads or external packages. It does not connect to WhatsApp, perform live inference or reproduce the operational system's enforcement policy.
+
+| Documentation | Contents |
+| --- | --- |
+| [PROGRESS.md](PROGRESS.md) | Dated milestones, reported test results, limitations and next steps |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System boundaries and public demonstration flow |
+| [AI_SAFETY.md](AI_SAFETY.md) | Safety controls, evaluation methods and unresolved risks |
+| [PRIVACY.md](PRIVACY.md) | Publication and data boundaries |
+| [test/safety.test.js](test/safety.test.js) | Executable offline demonstration tests |
 
 ## Attribution
 
-Tinashe Rashayi, undergraduate Electrical and Electronics Engineering student, University of Zimbabwe. The underlying TinasheBot project is collaborative; Jonathan is a co-maintainer. This portfolio does not include the original repository's source files, history or operational configuration. It was prepared with AI assistance and should be reviewed by the project maintainers before public release.
+Tinashe Rashayi, undergraduate Electrical and Electronics Engineering student, University of Zimbabwe. The underlying project is collaborative, with Jonathan as co-maintainer. This portfolio documents the project and includes AI-assisted development and documentation. Reported results are project records rather than independent certifications. Operational source, credentials, user data and private infrastructure details are excluded.
