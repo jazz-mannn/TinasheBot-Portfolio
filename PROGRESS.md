@@ -1,11 +1,16 @@
 # Development progress and evaluation record
 
-**Review date:** 10 December 2026. Latest operational observations included here: 8 December 2026.
+**Reviewed 28 December 2026**
+
+## ThinkPad deployment
+
+The [December release record](THINKPAD.md) covers the standalone discovery worker, publication controls and mobile readership view. The earlier assistant and the deployed discovery service have separate operating requirements.
 
 ## Development milestones
 
 | Stage | Engineering work | Status |
 | --- | --- | --- |
+| December 28, 2026 | Hybrid opportunity review, private alerts, mobile dashboard and read-based timing | Deployed in a controlled pilot. Live click tracking is outside this release. |
 | Initial prototype | Community messaging, persistent announcements and text retrieval | Implemented |
 | Community workflow | Member lookup, explicit resource submission, moderation and administrator handover | Implemented; pilot acceptance continues |
 | Integration and hardening | Separate group/private work, defensive URL handling, expiry, database migration, bounded work and regression coverage | Integrated in v3 release candidate |
@@ -40,7 +45,7 @@ These are maintainer-reported development observations, not an independently rep
 
 ## Current scope
 
-The project is a working release candidate undergoing controlled pilot acceptance, not a fully validated production service. Automatic opportunity publication remains disabled in the recorded pilot. A local model can produce incorrect classifications even when the output is valid; live-media accuracy has not been established by the offline tests.
+The original assistant remains in pilot acceptance. Automatic publishing was disabled in the early December assistant pilot. The 28 December standalone service runs scheduled publication with source checks, pinned delivery and private alerts. Model decisions can still be wrong, and offline tests cannot establish live-media accuracy.
 
 ## Next steps
 

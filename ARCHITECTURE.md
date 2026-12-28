@@ -49,3 +49,21 @@ flowchart LR
 ```
 
 The public demonstration uses no external tools, live inference, user data, network or persistent storage. Its conservative review policy differs from the operational application's guarded enforcement workflows. See [progress](PROGRESS.md) for validation scope.
+
+## Standalone publishing pilot
+
+```mermaid
+flowchart LR
+ A[Public feeds and boards] --> B[Local discovery store]
+ B --> C[Structured model review]
+ C --> D{Source checks}
+ D -->|Uncertain| E[Private review]
+ D -->|Supported| F[Fresh candidate cache]
+ F --> G[Schedule and deduplicate]
+ G --> H[Confirmed group post]
+ H --> I[Aggregate receipt timing]
+ I --> G
+ H --> J[Private notification]
+```
+
+The [release case study](THINKPAD.md) describes the evidence checks, timing experiment and limits of the data. Only aggregate examples from fictional inputs are runnable in this repository.

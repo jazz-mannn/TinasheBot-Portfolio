@@ -1,7 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**Status:** v3 release candidate; controlled live pilot and recovery testing completed at recorded checkpoints. Production acceptance remains in progress.  
-**Last reviewed:** 10 December 2026 (development evidence through 8 December 2026).
+**28 December 2026 · ThinkPad discovery and publishing pilot deployed**
+
+The [release case study](THINKPAD.md) follows one listing from source discovery to a scheduled post and explains how aggregate read timing informs future delivery. Run the offline example below to compare two fictional posting windows.
 
 TinasheBot is an AI-assisted student community platform developed for Engineering Tech Hub in Zimbabwe. It combines local language-model inference, community resource retrieval, moderation, administrator handover and optional evidence-based public opportunity research. The project investigates how to operate these capabilities on affordable hardware while limiting privacy, reliability and model-output risks.
 
@@ -17,6 +18,7 @@ This repository is the public technical portfolio, not the operational bot. It c
 | Local deployment | Ubuntu service, local open-weights model and authenticated messaging connection exercised | 8 December pilot records |
 | Research and integrated pilot | Controlled evidence-retrieval probe and five integrated pilot scenarios reported passing | 8 December operator record, not independent validation |
 | Restart and durable delivery | Recovery and persisted delivery queue exercised | 8 December operator record |
+| ThinkPad publishing pilot | Source checks, AI review, private alerts, delivery reconciliation and adaptive scheduling | [28 December release record](THINKPAD.md) |
 | Production acceptance | In progress | Long-run reliability, real-model evaluation and wider deployment remain open |
 
 See the [development progress and evaluation record](PROGRESS.md) for what these results do and do not establish.
@@ -41,6 +43,8 @@ Requirements: Node.js 22 or newer.
 npm test
 npm run demo
 ```
+
+The readership example compares two groups of ten fictional recipients. Five read in each example. The earlier reads yield a higher score. An incomplete day has no score yet. See [the implementation](src/readership.js) and [boundary tests](test/readership.test.js).
 
 The demonstration uses fictional messages and source text, a mock classifier, structured validation, conservative hold-for-review rules and synthetic opportunity evidence. It needs no network, provider credentials, model downloads or external packages. It does not connect to WhatsApp, perform live inference or reproduce the operational system's enforcement policy.
 
