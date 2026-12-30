@@ -1,6 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**30 December 2026 · Duplicate detection across manual and automated posts**
+**30 December 2026 · Local link review and source discovery**
+
+[How shared links become monitored sources](THINKPAD.md#local-link-review) explains how the system distinguishes a one-off listing from a recurring source and checks newly added sites.
 
 [How the dashboard explains repeat checks](THINKPAD.md#duplicate-checks) covers link matching, title similarity and a final check before publishing.
 

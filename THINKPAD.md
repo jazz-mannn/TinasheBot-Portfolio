@@ -83,3 +83,14 @@ The local index stores link and word fingerprints, website domains and timestamp
 | Other links | Websites and dates for links without a public title |
 
 For example, a share with a campaign tracking parameter can match the same resource without that parameter. Identifiers that distinguish different applications remain part of the comparison. Title matches are approximate. A mention can cause a false positive, and a screenshot or substantially rewritten post may go undetected. The interface distinguishes likely matches from confirmed deliveries.
+
+## Local link review
+
+A page shared by a group member can reveal an event that the scraper has missed. It can also lead to a recurring source. The system handles those two decisions separately.
+
+- **Identify the page.** The intake filter skips recognized private forms, sign-in routes, invite links and unsupported query parameters. Candidate public addresses are staged in a private runtime directory. The worker checks crawler rules before requesting page content and removes staged addresses after review.
+- **Recognize repeat posts.** Local Qwen classification and title rules label the page. The dashboard distinguishes public titles from domain-only estimates. A host guess alone cannot block a new draft by title.
+- **Evaluate the source.** The scout looks for recurring listings on the same site. A curated list of eligible indexes and a local model review control automatic enrollment. Existing sources and paused sites remain separate.
+- **Verify coverage.** A targeted refresh can recheck selected indexes without waiting for the routine cache interval. Site restrictions and retry delays still apply.
+
+A successful index refresh establishes that listings were retrieved. Each opportunity still needs an individual check for deadlines, location, study level and any team or membership requirements. Tests cover protected URL handling, generic titles, distinct application years and crawler restrictions.
