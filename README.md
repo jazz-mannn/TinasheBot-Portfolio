@@ -1,6 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**28 December 2026 · ThinkPad discovery and publishing pilot deployed**
+**30 December 2026 · Source controls and AI review dashboard**
+
+The [review dashboard case study](REVIEW.md) explains how the system handles missed opportunities, limited inference capacity and administrator overrides.
 
 The [release case study](THINKPAD.md) follows one listing from source discovery to a scheduled post and explains how aggregate read timing informs future delivery. Run the offline example below to compare two fictional posting windows.
 
@@ -19,6 +21,7 @@ This repository is the public technical portfolio, not the operational bot. It c
 | Research and integrated pilot | Controlled evidence-retrieval probe and five integrated pilot scenarios reported passing | 8 December operator record, not independent validation |
 | Restart and durable delivery | Recovery and persisted delivery queue exercised | 8 December operator record |
 | ThinkPad publishing pilot | Source checks, AI review, private alerts, delivery reconciliation and adaptive scheduling | [28 December release record](THINKPAD.md) |
+| Discovery and review | Configurable sources, employer rankings and second checks · 88 private regression tests passed | [30 December evaluation](REVIEW.md) |
 | Production acceptance | In progress | Long-run reliability, real-model evaluation and wider deployment remain open |
 
 See the [development progress and evaluation record](PROGRESS.md) for what these results do and do not establish.

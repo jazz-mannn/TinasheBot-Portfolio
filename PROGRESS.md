@@ -1,6 +1,10 @@
 # Development progress and evaluation record
 
-**Reviewed 28 December 2026**
+**Reviewed 30 December 2026**
+
+## Discovery and review dashboard
+
+The [review evaluation](REVIEW.md) separates page retrieval from eligibility decisions. The operational suite passed 88 tests. The public example has its own smaller test suite.
 
 ## ThinkPad deployment
 
