@@ -54,3 +54,18 @@ A scheduled job normally sits idle between runs. To avoid false alarms, the dash
 The publisher checks delivery history before recovering missed posts. It respects spacing and daily limits so downtime does not lead to a burst of messages. Uncertain deliveries are held back to reduce duplicates.
 
 Read receipts can lag behind client startup. The automatic collector gives the client time to synchronize, revisits recent posts more frequently and preserves confirmed counts if a later sample drops. The interface labels the metric as confirmed reads and displays the last update time. A read receipt alone cannot establish whether someone opened a link.
+
+## Automatic AI fallback
+
+A cloud model can run out of requests while the scraper still has work to do. The shared inference client checks the selected model’s budget on each request. If the budget is exhausted, capacity is reserved for other jobs, or the provider returns HTTP 429, it sends the task to Qwen on the ThinkPad. The next eligible request uses the cloud again once the cooldown and budget allow it.
+
+The local runner uses llama.cpp with a JSON schema derived from the same fields and enumerated choices as the cloud request. The client validates the response before returning it. A lock limits concurrent fallback work, and a memory check protects the scraper. The dashboard distinguishes completed local calls from deferrals. Large prompts, contention and invalid output can still delay a job. Local and cloud model quality can differ.
+
+### From a listing to a post
+
+1. The source scout proposes organizers and inspects public listing pages. It checks crawler rules, looks for multiple relevant entries and asks a model to screen the evidence before adding a source.
+2. Archive review tracks discovery separately from verification. Finding an organizer link is only the first step.
+3. An editor drafts from the official page. A second assessment checks eligibility, dates, fees and claims. The publisher checks the evidence again before sending.
+4. The dashboard previews the next eligible draft and its ranking rationale. A rejection excludes the URL and normalized headline. An atomic database check prevents a rejected draft from being reserved for delivery.
+
+Tests exercise budget exhaustion, provider throttling, cloud recovery, invalid structured responses, source screening and rejection of stale previews. The public demo uses synthetic data.

@@ -1,6 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**30 December 2026 · Server health and reliable delivery**
+**30 December 2026 · Automatic AI fallback and editorial controls**
+
+[How the pipeline handles quota limits](THINKPAD.md#automatic-ai-fallback) covers local inference, official-source checks, automated source discovery and the final decision before publishing.
 
 The [dashboard design notes](THINKPAD.md#dashboard-design) explain how the interface distinguishes scheduled work from stopped services and handles delayed read receipts.
 
