@@ -1,6 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**30 December 2026 · Source controls and AI review dashboard**
+**30 December 2026 · Server health and reliable delivery**
+
+The [dashboard design notes](THINKPAD.md#dashboard-design) explain how the interface distinguishes scheduled work from stopped services and handles delayed read receipts.
 
 The [review dashboard case study](REVIEW.md) explains how the system handles missed opportunities, limited inference capacity and administrator overrides.
 

@@ -42,3 +42,15 @@ The private scheduler compares nearby times separately for weekdays and weekends
 | Operations | Five SQLite stores passed integrity checks. Dashboard and receipt views responded. The delivery ledger had no unresolved sends. |
 
 These are maintainer observations at one release checkpoint. The public tests cover a smaller synthetic demonstration. Reliability over longer periods, false eligibility decisions and the effect of scheduling remain open evaluation questions.
+
+## Dashboard design
+
+The mobile and desktop dashboards share a collapsible health panel. The summary shows battery percentage, charging state and overall service health. Expanding it reveals resource usage and individual job states. The panel stays open while values refresh.
+
+A scheduled job normally sits idle between runs. To avoid false alarms, the dashboard checks the schedule and the previous run result together. Missing telemetry appears as unknown. Operators can also see when a disconnected browser is displaying saved results.
+
+### Reliable delivery
+
+The publisher checks delivery history before recovering missed posts. It respects spacing and daily limits so downtime does not lead to a burst of messages. Uncertain deliveries are held back to reduce duplicates.
+
+Read receipts can lag behind client startup. The automatic collector gives the client time to synchronize, revisits recent posts more frequently and preserves confirmed counts if a later sample drops. The interface labels the metric as confirmed reads and displays the last update time. A read receipt alone cannot establish whether someone opened a link.
