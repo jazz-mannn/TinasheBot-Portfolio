@@ -69,3 +69,17 @@ The local runner uses llama.cpp with a JSON schema derived from the same fields 
 4. The dashboard previews the next eligible draft and its ranking rationale. A rejection excludes the URL and normalized headline. An atomic database check prevents a rejected draft from being reserved for delivery.
 
 Tests exercise budget exhaustion, provider throttling, cloud recovery, invalid structured responses, source screening and rejection of stale previews. The public demo uses synthetic data.
+
+## Duplicate checks
+
+A delivery ledger only knows about the bot’s own sends. A group member can share the same resource independently, sometimes with a different title or a tracking link. The publisher now checks the group history available to its linked client before ranking drafts and again before sending.
+
+The local index stores link and word fingerprints, website domains and timestamps. It does not store sender names or full chat messages. Group messages are excluded from the cloud ranking request. The private dashboard uses titles from public listings and bot deliveries.
+
+| Dashboard view | What an operator can inspect |
+| --- | --- |
+| Blocked now | Current draft matches, including the reason and date |
+| Already posted | Confirmed bot deliveries and recognized group shares |
+| Other links | Websites and dates for links without a public title |
+
+For example, a share with a campaign tracking parameter can match the same resource without that parameter. Identifiers that distinguish different applications remain part of the comparison. Title matches are approximate. A mention can cause a false positive, and a screenshot or substantially rewritten post may go undetected. The interface distinguishes likely matches from confirmed deliveries.

@@ -1,6 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**30 December 2026 · Automatic AI fallback and editorial controls**
+**30 December 2026 · Duplicate detection across manual and automated posts**
+
+[How the dashboard explains repeat checks](THINKPAD.md#duplicate-checks) covers link matching, title similarity and a final check before publishing.
 
 [How the pipeline handles quota limits](THINKPAD.md#automatic-ai-fallback) covers local inference, official-source checks, automated source discovery and the final decision before publishing.
 
