@@ -1,6 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**30 December 2026 · Local link review and source discovery**
+**30 December 2026 · Faster screening and 25 new sources**
+
+[How the ThinkPad keeps up with new listings](THINKPAD.md#screening-performance) covers the separate source schedule, local overnight reviews and a timing comparison on 260 candidates.
 
 [How shared links become monitored sources](THINKPAD.md#local-link-review) explains how the system distinguishes a one-off listing from a recurring source and checks newly added sites.
 

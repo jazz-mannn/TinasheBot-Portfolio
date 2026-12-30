@@ -1,6 +1,6 @@
 # When should a student group receive a post?
 
-**ThinkPad pilot · 28 December 2026**
+**ThinkPad pilot · 30 December 2026**
 
 A useful opportunity can disappear in a busy chat. Posting more often risks making that problem worse. The pilot asks whether a small number of carefully timed messages can reach students sooner.
 
@@ -94,3 +94,16 @@ A page shared by a group member can reveal an event that the scraper has missed.
 - **Verify coverage.** A targeted refresh can recheck selected indexes without waiting for the routine cache interval. Site restrictions and retry delays still apply.
 
 A successful index refresh establishes that listings were retrieved. Each opportunity still needs an individual check for deadlines, location, study level and any team or membership requirements. Tests cover protected URL handling, generic titles, distinct application years and crawler restrictions.
+## Screening performance
+
+The ThinkPad monitors 25 additional sources, including Zimbabwean apprenticeship boards, university announcements, engineering societies and open hardware communities. A separate worker checks up to six pages per run with two concurrent requests and a 35% CPU ceiling. It defers work when available memory is low or system load is high.
+
+| Observed on the ThinkPad | Result |
+| --- | ---: |
+| Prepare 260 candidates on the first pass | 22.89 seconds |
+| Prepare the same queue with cached rules | 1.57 seconds |
+| Local preliminary batch | 7 records in 121 seconds |
+
+The cache saves repeated text preparation and rule checks. It does not speed up model inference by the same factor. Changing the listing, date or classifier invalidates the relevant results. A preliminary match still needs evidence before publication.
+
+The archive worker uses local inference overnight to preserve cloud capacity. In one observation window, five more candidates received a first check while 16 entered the archive. The pending count grew by 11. Tracking both arrivals and completions makes that difference visible.
