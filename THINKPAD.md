@@ -107,3 +107,9 @@ The ThinkPad monitors 25 additional sources, including Zimbabwean apprenticeship
 The cache saves repeated text preparation and rule checks. It does not speed up model inference by the same factor. Changing the listing, date or classifier invalidates the relevant results. A preliminary match still needs evidence before publication.
 
 The archive worker uses local inference overnight to preserve cloud capacity. In one observation window, five more candidates received a first check while 16 entered the archive. The pending count grew by 11. Tracking both arrivals and completions makes that difference visible.
+
+## Archive performance
+
+Background workers fetch organizer pages two at a time and use idle CPU to rank excerpts. A separate worker prepares a draft or audit when cloud capacity runs out. The official checker reuses a response only when the prompt, evidence and requested fields match. Publishing still requires an independent audit and a fresh page check.
+
+Between two snapshots about 14 hours apart, pending reviews fell from 323 to 261 while the archive grew from 366 to 381 candidates. In the last observed hour, five listings received a first decision and one arrived. The dashboard counts approvals and holds as decisions. Failed requests, preliminary rankings and removed listings do not count. These observations describe one run and cannot predict sustained throughput.

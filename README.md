@@ -1,6 +1,8 @@
 # TinasheBot | Technical Portfolio
 
-**30 December 2026 · Faster screening and 25 new sources**
+**31 December 2026 · Archive review on idle CPU**
+
+[Archive performance](THINKPAD.md#archive-performance) shows how the worker measures completed decisions and keeps slow websites out of the publishing path.
 
 [How the ThinkPad keeps up with new listings](THINKPAD.md#screening-performance) covers the separate source schedule, local overnight reviews and a timing comparison on 260 candidates.
 
